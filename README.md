@@ -1,7 +1,10 @@
 # OpsPilot — AI Company Handbook & IT/HR Helpdesk
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-opspilot--cyan.vercel.app-4f46e5?style=flat&logo=vercel)](https://opspilot-cyan.vercel.app)
 [![CI](https://github.com/boogerjosh/opspilot/actions/workflows/ci.yml/badge.svg)](https://github.com/boogerjosh/opspilot/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-indigo.svg)](./LICENSE)
+
+> **Live Demo:** https://opspilot-cyan.vercel.app — Click **Try 1-Click Demo** to see live Gemini function calling, handbook citations, MCP tool traces, and human-in-the-loop approvals!
 
 **OpsPilot** is an open-source **AI Company Handbook & IT/HR Helpdesk** built with **Next.js 15 (TypeScript)**, **Python FastAPI**, **Live Gemini Function Calling**, a standards-compliant **Model Context Protocol (MCP) Server**, **PostgreSQL (`pgvector`)**, **Redis**, and an **Automated 12-Case AI Quality Eval Suite**.
 
