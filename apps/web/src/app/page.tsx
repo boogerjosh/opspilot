@@ -166,6 +166,11 @@ export default function CopilotPage() {
                   </div>
                   {msg.latency_ms && (
                     <div className="flex items-center gap-2 text-[11px] font-mono-code text-[var(--text-muted)] tabular-nums">
+                      {msg.mode && (
+                        <Badge variant={msg.mode === "live" ? "success" : "neutral"}>
+                          {msg.mode === "live" ? "Live Gemini" : "Demo"}
+                        </Badge>
+                      )}
                       <span>{msg.latency_ms}ms</span>
                       <span>·</span>
                       <span>{msg.estimated_tokens} tok</span>

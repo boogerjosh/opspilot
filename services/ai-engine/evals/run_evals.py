@@ -15,7 +15,7 @@ from app.agent import run_agent
 from app.models import EvalCaseResult, EvalSummary
 
 
-def execute_evals() -> EvalSummary:
+def execute_evals(live: bool = False) -> EvalSummary:
     dataset_path = Path(__file__).resolve().parent / "dataset.json"
     cases = json.loads(dataset_path.read_text(encoding="utf-8"))
 
@@ -25,7 +25,7 @@ def execute_evals() -> EvalSummary:
     tool_hits = 0
 
     for case in cases:
-        resp = run_agent(case["query"], role="admin")
+        resp = run_agent(case["query"], role="admin", force_demo=not live)
         latencies.append(resp.latency_ms)
 
         expected_doc = case["expected_doc_code"]

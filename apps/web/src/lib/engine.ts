@@ -19,7 +19,7 @@ export async function proxyToFastAPI<T>(
   if (!AI_ENGINE_URL) return null;
   try {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 1800);
+    const timeout = setTimeout(() => controller.abort(), 25000);
     const res = await fetch(`${AI_ENGINE_URL}${path}`, {
       ...init,
       signal: controller.signal,
