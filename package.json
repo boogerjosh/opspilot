@@ -1,0 +1,22 @@
+{
+  "name": "opspilot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Open-Source Agentic Operations & Compliance Copilot — Next.js, TypeScript, Python FastAPI, MCP Server, PostgreSQL pgvector, Redis, and LLM Evals.",
+  "scripts": {
+    "dev": "pnpm --filter @opspilot/web dev",
+    "build": "pnpm --filter @opspilot/mcp-server build && pnpm --filter @opspilot/web build",
+    "test": "pnpm --filter @opspilot/mcp-server test && pnpm --filter @opspilot/web test",
+    "test:e2e": "pnpm --filter @opspilot/web test:e2e",
+    "lint": "pnpm --filter @opspilot/web lint",
+    "typecheck": "pnpm --filter @opspilot/mcp-server typecheck && pnpm --filter @opspilot/web typecheck",
+    "mcp:start": "pnpm --filter @opspilot/mcp-server start",
+    "ai:dev": "cd services/ai-engine && uvicorn app.main:app --reload --port 8000",
+    "ai:test": "cd services/ai-engine && python3 -m pytest -v",
+    "ai:eval": "cd services/ai-engine && python3 evals/run_evals.py"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  }
+}

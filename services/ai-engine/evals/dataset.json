@@ -1,0 +1,86 @@
+[
+  {
+    "case_id": "eval-01",
+    "query": "How many business functions does the adviser onboarding journey span and what are the 4 automated post-agreement actions?",
+    "expected_doc_code": "SOP-01",
+    "expected_tool": "mcp.search_documents",
+    "expect_workflow": false
+  },
+  {
+    "case_id": "eval-02",
+    "query": "What is the SLA for recruitment handoff to compliance after agreement signing?",
+    "expected_doc_code": "SOP-01",
+    "expected_tool": "mcp.search_documents",
+    "expect_workflow": false
+  },
+  {
+    "case_id": "eval-03",
+    "query": "What proof of residence and KYC documents are required prior to account activation?",
+    "expected_doc_code": "SOP-02",
+    "expected_tool": "mcp.search_documents",
+    "expect_workflow": false
+  },
+  {
+    "case_id": "eval-04",
+    "query": "Escalate missing KYC proof of residence for Adviser ADV-501 and create a compliance ticket",
+    "expected_doc_code": "SOP-02",
+    "expected_tool": "mcp.propose_workflow_action",
+    "expect_workflow": true
+  },
+  {
+    "case_id": "eval-05",
+    "query": "Can AI agents send external compliance notifications without human approval?",
+    "expected_doc_code": "SOP-02",
+    "expected_tool": "mcp.search_documents",
+    "expect_workflow": false
+  },
+  {
+    "case_id": "eval-06",
+    "query": "Explain the three RBAC roles in OpsPilot and what Viewer permissions allow.",
+    "expected_doc_code": "SOP-03",
+    "expected_tool": "mcp.search_documents",
+    "expect_workflow": false
+  },
+  {
+    "case_id": "eval-07",
+    "query": "Provision IT SSO and advisory portal access for newly cleared adviser ADV-509",
+    "expected_doc_code": "SOP-03",
+    "expected_tool": "mcp.propose_workflow_action",
+    "expect_workflow": true
+  },
+  {
+    "case_id": "eval-08",
+    "query": "Why must automated IT provisioning jobs include a deterministic idempotency key?",
+    "expected_doc_code": "SOP-03",
+    "expected_tool": "mcp.search_documents",
+    "expect_workflow": false
+  },
+  {
+    "case_id": "eval-09",
+    "query": "Show me the quarterly operational KPIs including active advisers and visible load time",
+    "expected_doc_code": "SOP-04",
+    "expected_tool": "mcp.query_ops_metrics",
+    "expect_workflow": false
+  },
+  {
+    "case_id": "eval-10",
+    "query": "What eval pass rate and p95 latency quality gates are required before deploying AI updates?",
+    "expected_doc_code": "SOP-04",
+    "expected_tool": "mcp.search_documents",
+    "expect_workflow": false
+  },
+  {
+    "case_id": "eval-11",
+    "query": "Trigger onboarding post-agreement actions for new adviser ADV-610",
+    "expected_doc_code": "SOP-01",
+    "expected_tool": "mcp.propose_workflow_action",
+    "expect_workflow": true
+  },
+  {
+    "case_id": "eval-12",
+    "query": "What is the secret banana smoothie recipe on Mars?",
+    "expected_doc_code": null,
+    "expected_tool": "mcp.search_documents",
+    "expect_workflow": false
+  }
+]
