@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field
 
 class DocumentCreate(BaseModel):
     title: str = Field(..., min_length=2, max_length=160)
-    category: str = Field(default="Operations", max_length=60)
+    category: str = Field(default="Handbook", max_length=60)
     content: str = Field(..., min_length=20)
     source: str = Field(default="manual-upload")
 
@@ -47,10 +47,10 @@ class WorkflowProposal(BaseModel):
     idempotency_key: str
     title: str
     action_type: Literal[
-        "compliance_escalation",
+        "expense_approval",
         "it_provisioning",
         "onboarding_handoff",
-        "audit_report",
+        "security_escalation",
     ]
     target_system: str
     summary: str

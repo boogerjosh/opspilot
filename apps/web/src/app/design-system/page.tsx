@@ -149,13 +149,13 @@ export default function DesignSystemPage() {
           <ApprovalActionCard
             role="admin"
             workflow={{
-              id: "wf-demo",
+              id: "req-demo",
               idempotency_key: "idem_4b9a81f0c321",
-              title: "Escalate Delayed KYC Packet — Adviser #ADV-418",
-              action_type: "compliance_escalation",
-              target_system: "Compliance Desk (Jira + Slack)",
-              summary: "Proof of residence expired (>90 days) per SOP-02 §2.1.",
-              payload: { severity: "HIGH" },
+              title: "Approve Home-Office Monitor Reimbursement ($450) — Sarah Chen",
+              action_type: "expense_approval",
+              target_system: "Finance Reimbursement (Ramp)",
+              summary: "Within $1,500 Year-1 home-office stipend (HB-02 §2.1).",
+              payload: { amount_usd: 450 },
               status: "pending_approval",
               attempts: 0,
               created_at: new Date().toISOString(),

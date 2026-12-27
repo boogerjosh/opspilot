@@ -15,12 +15,13 @@ from app.rag import rag_store
 from app.seed import OPS_METRICS
 
 METRIC_KEYWORDS = {
-    "kpi", "metric", "metrics", "how many", "adviser", "advisers",
-    "load time", "lighthouse", "saved", "snapshot", "open compliance",
+    "kpi", "metric", "metrics", "how many", "employees", "active employees",
+    "load time", "lighthouse", "saved", "snapshot", "open approvals",
 }
 WORKFLOW_KEYWORDS = {
-    "escalate", "create ticket", "create a compliance ticket", "trigger",
-    "dispatch", "provision it", "provision sso", "schedule",
+    "escalate", "create ticket", "trigger", "dispatch", "request github",
+    "request slack", "provision ", "reimburse", "submit expense", "expense a ",
+    "approve ", "schedule onboarding", "kick off onboarding",
 }
 INFO_QUESTION_PREFIXES = ("what ", "why ", "how ", "explain ", "can ai", "describe ", "list ")
 
@@ -30,8 +31,8 @@ GEMINI_TOOLS = [
             {
                 "name": "search_documents",
                 "description": (
-                    "Search OpsPilot's indexed financial-advisory SOPs and uploaded compliance policies. "
-                    "Always call this first for policy, onboarding, KYC/AML, IT SLA, or RBAC questions."
+                    "Search the company Knowledge Base (handbook, onboarding checklist, remote/expense policy, "
+                    "IT security/RBAC, and uploaded docs). Always call this first for any policy question."
                 ),
                 "parameters": {
                     "type": "OBJECT",
@@ -45,22 +46,22 @@ GEMINI_TOOLS = [
             {
                 "name": "query_ops_metrics",
                 "description": (
-                    "Retrieve live operational KPIs: active advisers, modules monitored, visible load time, "
-                    "Lighthouse Performance score, onboarding functions connected, and open compliance escalations."
+                    "Retrieve live team helpdesk KPIs: active employees using OpsPilot, visible load time, "
+                    "Lighthouse score, ticket resolution time saved, and open approvals."
                 ),
                 "parameters": {
                     "type": "OBJECT",
                     "properties": {
-                        "scope": {"type": "STRING", "description": "Metric scope, e.g. quarterly_advisory_ops"},
+                        "scope": {"type": "STRING", "description": "Metric scope, e.g. team_helpdesk"},
                     },
                 },
             },
             {
                 "name": "propose_workflow_action",
                 "description": (
-                    "Draft a human-in-the-loop workflow action (compliance escalation, IT provisioning, "
-                    "onboarding handoff, or audit report) awaiting explicit Admin approval. Only call when "
-                    "the user explicitly asks to escalate, provision, trigger, dispatch, or create a ticket."
+                    "Draft a safe human-in-the-loop action request (expense approval, IT provisioning, "
+                    "onboarding handoff, or security escalation) waiting for Admin approval. Only call when "
+                    "the user explicitly asks to request access, submit an expense, trigger onboarding, or create a ticket."
                 ),
                 "parameters": {
                     "type": "OBJECT",
@@ -68,15 +69,15 @@ GEMINI_TOOLS = [
                         "action_type": {
                             "type": "STRING",
                             "enum": [
-                                "compliance_escalation",
+                                "expense_approval",
                                 "it_provisioning",
                                 "onboarding_handoff",
-                                "audit_report",
+                                "security_escalation",
                             ],
                         },
-                        "title": {"type": "STRING", "description": "Concise action title"},
-                        "target_system": {"type": "STRING", "description": "Target downstream system"},
-                        "summary": {"type": "STRING", "description": "Short rationale citing relevant SOP"},
+                        "title": {"type": "STRING", "description": "Clear plain-English action title"},
+                        "target_system": {"type": "STRING", "description": "Target team/system (e.g. IT Helpdesk, Finance)"},
+                        "summary": {"type": "STRING", "description": "Short rationale citing relevant handbook section"},
                     },
                     "required": ["action_type", "title", "target_system", "summary"],
                 },
@@ -88,17 +89,15 @@ GEMINI_TOOLS = [
 
 def _system_instruction(role: str) -> str:
     return (
-        "You are OpsPilot, an enterprise financial-advisory operations and compliance AI assistant.\n"
-        f"The current user's RBAC role is '{role}'.\n"
+        "You are OpsPilot, a friendly, concise AI Company Handbook & IT/HR Helpdesk assistant.\n"
+        f"The current user's role is '{role}' (admin = can approve actions, analyst = member who can request actions, viewer = read-only).\n"
         "Rules:\n"
-        "1. Always call `search_documents` before answering policy, onboarding, KYC, IT, or RBAC questions.\n"
-        "2. Call `query_ops_metrics` when the user asks about live operational KPIs or benchmarks.\n"
-        "3. Only call `propose_workflow_action` when the user explicitly requests an action (escalate, provision, trigger, create ticket). "
-        "Never fabricate or silently execute external mutations.\n"
-        "4. Cite retrieved policy chunks inline using their code and section (e.g., [SOP-01 · Section 1.2]).\n"
-        "5. If `search_documents` returns no relevant chunks and the request is not about live ops metrics, "
-        "respond clearly that you could not find grounded information in the indexed OpsPilot SOPs and do not invent policies.\n"
-        "6. Keep responses concise, structured, and accurate."
+        "1. Always call `search_documents` first for any handbook, PTO, expense, onboarding, IT access, or security question.\n"
+        "2. Call `query_ops_metrics` when the user asks about team helpdesk KPIs or platform performance.\n"
+        "3. Only call `propose_workflow_action` when the user explicitly asks to request IT access, submit an expense, kick off onboarding, or escalate an issue. Never execute actions silently.\n"
+        "4. Cite handbook sections inline (e.g., [HB-02 · Section 2.1]).\n"
+        "5. If `search_documents` finds no relevant policy and the question is not about live metrics, clearly say you could not find grounded information in the Knowledge Base and never make up company rules.\n"
+        "6. Write in clear, plain English."
     )
 
 
@@ -154,9 +153,9 @@ def _run_gemini_agent(message: str, role: str) -> ChatResponse:
                     duration_ms=llm_ms,
                     input={"step": step + 1, "role": role},
                     output_summary=(
-                        f"Requested {len(fn_calls)} MCP tool call(s) ({step_tokens} tok)"
+                        f"Called {len(fn_calls)} tool(s) ({step_tokens} tok)"
                         if fn_calls
-                        else f"Generated grounded response ({step_tokens} tok)"
+                        else f"Generated cited answer ({step_tokens} tok)"
                     ),
                     output_payload={
                         "model": settings.gemini_model,
@@ -197,9 +196,9 @@ def _run_gemini_agent(message: str, role: str) -> ChatResponse:
                             duration_ms=tool_ms,
                             input={"query": q, "top_k": top_k},
                             output_summary=(
-                                f"Retrieved {len(hits)} grounded chunks"
+                                f"Found {len(hits)} matching handbook section(s)"
                                 if hits
-                                else "No policy chunks above threshold"
+                                else "No matching handbook policy found"
                             ),
                             output_payload={
                                 "hits": [
@@ -218,8 +217,8 @@ def _run_gemini_agent(message: str, role: str) -> ChatResponse:
                             tool_name="mcp.query_ops_metrics",
                             status="success",
                             duration_ms=tool_ms,
-                            input=args or {"scope": "quarterly_advisory_ops"},
-                            output_summary=f"Loaded {len(OPS_METRICS)} live operational KPIs",
+                            input=args or {"scope": "team_helpdesk"},
+                            output_summary=f"Loaded {len(OPS_METRICS)} live helpdesk metrics",
                             output_payload=OPS_METRICS,
                         )
                     )
@@ -228,7 +227,7 @@ def _run_gemini_agent(message: str, role: str) -> ChatResponse:
                     if role not in {"admin", "analyst"}:
                         tool_out = {
                             "error": "RBAC_DENIED",
-                            "message": "Viewer role is read-only per SOP-03 §3.1. Switch to Analyst or Admin.",
+                            "message": "Viewer role is read-only (HB-03 §3.1). Switch to Member or Admin.",
                         }
                         traces.append(
                             TraceSpan(
@@ -242,19 +241,19 @@ def _run_gemini_agent(message: str, role: str) -> ChatResponse:
                             )
                         )
                     else:
-                        action_type = args.get("action_type", "compliance_escalation")
+                        action_type = args.get("action_type", "it_provisioning")
                         if action_type not in {
-                            "compliance_escalation",
+                            "expense_approval",
                             "it_provisioning",
                             "onboarding_handoff",
-                            "audit_report",
+                            "security_escalation",
                         }:
-                            action_type = "compliance_escalation"
+                            action_type = "it_provisioning"
                         proposed_workflow = workflow_queue.propose(
-                            title=str(args.get("title") or "Proposed Operations Action"),
+                            title=str(args.get("title") or "Requested Team Action"),
                             action_type=action_type,
-                            target_system=str(args.get("target_system") or "Operations Desk"),
-                            summary=str(args.get("summary") or "Drafted by OpsPilot agent awaiting Admin approval."),
+                            target_system=str(args.get("target_system") or "IT & People Ops"),
+                            summary=str(args.get("summary") or "Drafted by OpsPilot — waiting for Admin approval."),
                             payload={"trigger": message[:80], "proposed_by": settings.gemini_model},
                         )
                         tool_out = proposed_workflow.model_dump()
@@ -266,11 +265,11 @@ def _run_gemini_agent(message: str, role: str) -> ChatResponse:
                                 duration_ms=tool_ms,
                                 input=args,
                                 output_summary=(
-                                    f"Queued {proposed_workflow.id} ({proposed_workflow.idempotency_key}) "
-                                    "awaiting approval"
+                                    f"Drafted {proposed_workflow.id} ({proposed_workflow.idempotency_key}) "
+                                    "awaiting Admin approval"
                                 ),
                                 output_payload={
-                                    "workflow_id": proposed_workflow.id,
+                                    "request_id": proposed_workflow.id,
                                     "idempotency_key": proposed_workflow.idempotency_key,
                                     "status": proposed_workflow.status,
                                 },
@@ -291,7 +290,7 @@ def _run_gemini_agent(message: str, role: str) -> ChatResponse:
             contents.append({"role": "user", "parts": fn_response_parts})
 
     if not final_reply:
-        final_reply = "I completed the tool lookups but did not receive a final text summary. Please try again."
+        final_reply = "I completed the lookups but could not generate a summary. Please try again."
 
     total_ms = max(50, int((time.perf_counter() - started) * 1000))
     return ChatResponse(
@@ -323,7 +322,7 @@ def _run_demo_agent(message: str, role: str) -> ChatResponse:
             status="success",
             duration_ms=search_ms,
             input={"query": message, "top_k": 3},
-            output_summary=f"Retrieved {len(hits)} grounded chunks" if hits else "No policy chunks above threshold",
+            output_summary=f"Found {len(hits)} matching handbook section(s)" if hits else "No matching handbook policy found",
             output_payload={
                 "hits": [{"chunk_id": h.chunk_id, "score": h.score, "section": h.section} for h in hits]
             },
@@ -338,8 +337,8 @@ def _run_demo_agent(message: str, role: str) -> ChatResponse:
                 tool_name="mcp.query_ops_metrics",
                 status="success",
                 duration_ms=14,
-                input={"scope": "quarterly_advisory_ops"},
-                output_summary=f"Loaded {len(OPS_METRICS)} live operational KPIs",
+                input={"scope": "team_helpdesk"},
+                output_summary=f"Loaded {len(OPS_METRICS)} live helpdesk metrics",
                 output_payload=OPS_METRICS,
             )
         )
@@ -347,29 +346,37 @@ def _run_demo_agent(message: str, role: str) -> ChatResponse:
     is_info_only = lower.strip().startswith(INFO_QUESTION_PREFIXES)
     wants_workflow = (not is_info_only) and any(k in lower for k in WORKFLOW_KEYWORDS)
     if wants_workflow and role in {"admin", "analyst"}:
-        if "provision" in lower or "access" in lower or "it" in lower:
+        if "github" in lower or "slack" in lower or "provision" in lower or "access" in lower:
             proposed_workflow = workflow_queue.propose(
-                title="Provision IT SSO & Portal Access",
+                title="Provision Slack & GitHub Access",
                 action_type="it_provisioning",
-                target_system="IT Provisioning API (Okta + Advisory Portal)",
-                summary="Proposed per SOP-03 §3.2 (24h SLA, idempotent provisioning key).",
-                payload={"trigger": message[:80], "sla_hours": 24, "policy": "SOP-03"},
+                target_system="IT Helpdesk (Okta + GitHub Org)",
+                summary="Standard Day-1 software access within 24h SLA (HB-03 §3.2). Waiting for Admin approval.",
+                payload={"trigger": message[:80], "sla_hours": 24, "policy": "HB-03"},
             )
-        elif "onboard" in lower or "agreement" in lower:
+        elif "onboard" in lower or "offer" in lower:
             proposed_workflow = workflow_queue.propose(
-                title="Trigger 4 Post-Agreement Onboarding Actions",
+                title="Kick Off 4 Automated Day-1 Onboarding Actions",
                 action_type="onboarding_handoff",
-                target_system="IT + Compliance + Finance ERP + Operations",
-                summary="Proposed per SOP-01 §1.2 to eliminate manual handoffs across 8 business functions.",
-                payload={"trigger": message[:80], "actions": 4, "policy": "SOP-01"},
+                target_system="HR + IT + Finance + Team Orientation",
+                summary="Drafted per HB-01 §1.2 to automate Day-1 setup across teams.",
+                payload={"trigger": message[:80], "actions": 4, "policy": "HB-01"},
+            )
+        elif "expense" in lower or "reimburse" in lower or "monitor" in lower or "stipend" in lower:
+            proposed_workflow = workflow_queue.propose(
+                title="Submit Home-Office Equipment Reimbursement",
+                action_type="expense_approval",
+                target_system="Finance Reimbursement (Ramp)",
+                summary="Eligible under the $1,500 Year-1 home-office stipend (HB-02 §2.1). Waiting for Admin approval.",
+                payload={"trigger": message[:80], "policy": "HB-02"},
             )
         else:
             proposed_workflow = workflow_queue.propose(
-                title="Create HIGH-Severity Compliance Escalation",
-                action_type="compliance_escalation",
-                target_system="Compliance Desk (Jira + Slack #compliance-alerts)",
-                summary="Proposed per SOP-02 §2.2 with 24-hour resolution SLA. Requires Admin approval.",
-                payload={"trigger": message[:80], "severity": "HIGH", "sla_hours": 24, "policy": "SOP-02"},
+                title="Create Security & IT Escalation Ticket",
+                action_type="security_escalation",
+                target_system="Security Desk (Jira + Slack #security-ops)",
+                summary="Drafted with 24-hour resolution SLA. Requires explicit Admin approval.",
+                payload={"trigger": message[:80], "severity": "HIGH", "policy": "HB-03"},
             )
         traces.append(
             TraceSpan(
@@ -378,9 +385,9 @@ def _run_demo_agent(message: str, role: str) -> ChatResponse:
                 status="success",
                 duration_ms=21,
                 input={"action_type": proposed_workflow.action_type, "role": role},
-                output_summary=f"Queued {proposed_workflow.id} ({proposed_workflow.idempotency_key}) awaiting approval",
+                output_summary=f"Drafted {proposed_workflow.id} ({proposed_workflow.idempotency_key}) awaiting approval",
                 output_payload={
-                    "workflow_id": proposed_workflow.id,
+                    "request_id": proposed_workflow.id,
                     "idempotency_key": proposed_workflow.idempotency_key,
                     "status": proposed_workflow.status,
                 },
@@ -389,10 +396,10 @@ def _run_demo_agent(message: str, role: str) -> ChatResponse:
 
     if not hits and not used_metrics:
         reply = (
-            "I could not find grounded information in the indexed OpsPilot SOPs or operational "
-            "metrics to answer that request. To avoid fabricating policy details, please upload "
-            "the relevant SOP document in **Documents** or ask about adviser onboarding (SOP-01), "
-            "KYC/AML compliance (SOP-02), IT/RBAC SLAs (SOP-03), or operational KPIs (SOP-04)."
+            "I could not find grounded information in the Knowledge Base to answer that question. "
+            "To avoid inventing company rules, please upload the relevant policy in **Knowledge Base** "
+            "or ask about onboarding (HB-01), remote work & expenses (HB-02), IT access & RBAC (HB-03), "
+            "or live helpdesk metrics (HB-04)."
         )
     else:
         parts: list[str] = []
@@ -403,24 +410,24 @@ def _run_demo_agent(message: str, role: str) -> ChatResponse:
             if len(hits) > 1:
                 secondary = hits[1]
                 sec_code = secondary.chunk_id.split("-c")[0]
-                parts.append(f"Additionally, `[{sec_code} · {secondary.section}]` specifies: {secondary.text}")
+                parts.append(f"Also noted in `[{sec_code} · {secondary.section}]`: {secondary.text}")
         if used_metrics:
             parts.append(
-                f"**Live Ops Snapshot:** {OPS_METRICS['active_advisers']} active advisers using AI assistant, "
-                f"{OPS_METRICS['visible_load_time_sec']}s visible load time across {OPS_METRICS['modules_monitored']} modules, "
-                f"{OPS_METRICS['lighthouse_performance']}+ Lighthouse score, {OPS_METRICS['avg_handoff_time_saved_pct']}% handoff time saved, "
-                f"and {OPS_METRICS['open_compliance_escalations']} open compliance escalations."
+                f"**Live Helpdesk Snapshot:** {OPS_METRICS['active_employees']} active employees using OpsPilot, "
+                f"{OPS_METRICS['visible_load_time_sec']}s load time across {OPS_METRICS['modules_monitored']} modules, "
+                f"{OPS_METRICS['lighthouse_performance']}+ Lighthouse score, {OPS_METRICS['avg_ticket_time_saved_pct']}% ticket time saved, "
+                f"and {OPS_METRICS['open_approvals']} open approvals."
             )
         if proposed_workflow:
             parts.append(
-                f"**Human-in-the-Loop Action Proposed:** I drafted workflow `{proposed_workflow.id}` "
+                f"**Approval Needed:** I drafted request `{proposed_workflow.id}` "
                 f"(**{proposed_workflow.title}**, key `{proposed_workflow.idempotency_key}`). "
-                "Per **SOP-02 §2.3**, review and click **Approve & Dispatch** before any external action runs."
+                "Review and click **Approve & Dispatch** below to run it."
             )
         elif wants_workflow and role == "viewer":
             parts.append(
-                "**RBAC Notice (SOP-03 §3.1):** Your current role is `Viewer` (read-only). "
-                "Switch to `Analyst` or `Admin` in the top command bar to propose or approve workflow actions."
+                "**Read-Only Mode (HB-03 §3.1):** Your current role is `Viewer`. "
+                "Switch to `Member` or `Admin` in the top bar to request or approve actions."
             )
         reply = "\n\n".join(parts)
 
@@ -447,6 +454,5 @@ def run_agent(message: str, role: str = "admin", force_demo: bool = False) -> Ch
         try:
             return _run_gemini_agent(message, role=role)
         except Exception:
-            # Graceful fallback so UI/tests never crash on transient rate limits
             return _run_demo_agent(message, role=role)
     return _run_demo_agent(message, role=role)

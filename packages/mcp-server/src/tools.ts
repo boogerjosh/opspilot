@@ -1,10 +1,10 @@
 import crypto from "node:crypto";
-import { OPS_METRICS, SOP_CHUNKS, type SopDocument } from "./data.js";
+import { HANDBOOK_CHUNKS, OPS_METRICS, type HandbookChunk } from "./data.js";
 
 export interface WorkflowActionDraft {
   id: string;
   idempotencyKey: string;
-  actionType: "compliance_escalation" | "it_provisioning" | "onboarding_handoff";
+  actionType: "expense_approval" | "it_provisioning" | "onboarding_handoff" | "security_escalation";
   targetSystem: string;
   summary: string;
   status: "pending_approval";
@@ -13,7 +13,7 @@ export interface WorkflowActionDraft {
 
 const pendingActions: WorkflowActionDraft[] = [];
 
-export function searchDocuments(query: string, topK = 3): Array<SopDocument & { score: number }> {
+export function searchDocuments(query: string, topK = 3): Array<HandbookChunk & { score: number }> {
   const terms = query
     .toLowerCase()
     .split(/[^a-z0-9]+/)
@@ -21,7 +21,7 @@ export function searchDocuments(query: string, topK = 3): Array<SopDocument & { 
 
   if (terms.length === 0) return [];
 
-  return SOP_CHUNKS.map((chunk) => {
+  return HANDBOOK_CHUNKS.map((chunk) => {
     const haystack = `${chunk.code} ${chunk.title} ${chunk.category} ${chunk.section} ${chunk.text}`.toLowerCase();
     const hits = terms.filter((t) => haystack.includes(t)).length;
     const score = Number((hits / terms.length).toFixed(3));
@@ -42,7 +42,7 @@ export function queryOpsMetrics(metric?: string): Record<string, number | string
 }
 
 export function proposeWorkflowAction(input: {
-  actionType: "compliance_escalation" | "it_provisioning" | "onboarding_handoff";
+  actionType: "expense_approval" | "it_provisioning" | "onboarding_handoff" | "security_escalation";
   targetSystem: string;
   summary: string;
 }): WorkflowActionDraft {
@@ -56,7 +56,7 @@ export function proposeWorkflowAction(input: {
   if (existing) return existing;
 
   const draft: WorkflowActionDraft = {
-    id: `mcp-wf-${String(pendingActions.length + 1).padStart(3, "0")}`,
+    id: `mcp-req-${String(pendingActions.length + 1).padStart(3, "0")}`,
     idempotencyKey,
     actionType: input.actionType,
     targetSystem: input.targetSystem,

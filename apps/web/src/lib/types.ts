@@ -36,10 +36,10 @@ export interface WorkflowProposal {
   idempotency_key: string;
   title: string;
   action_type:
-    | "compliance_escalation"
+    | "expense_approval"
     | "it_provisioning"
     | "onboarding_handoff"
-    | "audit_report";
+    | "security_escalation";
   target_system: string;
   summary: string;
   payload: Record<string, unknown>;

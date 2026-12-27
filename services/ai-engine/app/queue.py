@@ -1,9 +1,4 @@
-"""Idempotent human-in-the-loop workflow queue.
-
-Production Docker setups back this with Redis streams / BullMQ workers;
-local mode keeps an in-memory idempotent queue with identical state transitions
-so all workflow approvals, retries, and deduplication checks are testable without Redis.
-"""
+"""Idempotent human-in-the-loop action approval queue."""
 
 from __future__ import annotations
 
@@ -23,18 +18,18 @@ class WorkflowQueue:
 
     def _seed_initial(self) -> None:
         self.propose(
-            title="Escalate Delayed KYC Packet — Adviser #ADV-418",
-            action_type="compliance_escalation",
-            target_system="Compliance Desk (Jira + Slack #compliance-alerts)",
-            summary="Proof of residence expired (>90 days) per SOP-02 §2.1. Proposes HIGH severity escalation with 24h SLA.",
-            payload={"adviser_id": "ADV-418", "severity": "HIGH", "sla_hours": 24, "policy": "SOP-02"},
+            title="Approve Home-Office Monitor Reimbursement ($450) — Sarah Chen",
+            action_type="expense_approval",
+            target_system="Finance Reimbursement (Ramp + Slack #people-ops)",
+            summary="Within $1,500 Year-1 home-office stipend (HB-02 §2.1). Receipt verified; awaiting Admin approval.",
+            payload={"employee": "Sarah Chen", "amount_usd": 450, "category": "monitor", "policy": "HB-02"},
         )
         completed = self.propose(
-            title="Provision IT SSO & Advisory Portal — Adviser #ADV-412",
+            title="Provision Slack, Email & GitHub Access — Alex Rivera",
             action_type="it_provisioning",
-            target_system="IT Provisioning API (Okta + Advisory Portal)",
-            summary="Agreement signed & Compliance cleared. Dispatched SSO + portal access within 24h SLA (SOP-03 §3.2).",
-            payload={"adviser_id": "ADV-412", "role": "adviser", "sla_hours": 24, "policy": "SOP-03"},
+            target_system="IT Helpdesk (Okta + GitHub Org)",
+            summary="New hire offer signed & manager cleared. Dispatched standard Day-1 tools within 24h SLA (HB-03 §3.2).",
+            payload={"employee": "Alex Rivera", "tools": "Slack,GitHub,SSO", "sla_hours": 24, "policy": "HB-03"},
         )
         self.approve(completed.id, approved_by="ops-admin@opspilot.dev")
 
@@ -46,10 +41,10 @@ class WorkflowQueue:
         self,
         title: str,
         action_type: Literal[
-            "compliance_escalation",
+            "expense_approval",
             "it_provisioning",
             "onboarding_handoff",
-            "audit_report",
+            "security_escalation",
         ],
         target_system: str,
         summary: str,
@@ -61,7 +56,7 @@ class WorkflowQueue:
 
         self._counter += 1
         now = datetime.now(timezone.utc).isoformat()
-        wf_id = f"wf-{self._counter:03d}"
+        wf_id = f"req-{self._counter:03d}"
         proposal = WorkflowProposal(
             id=wf_id,
             idempotency_key=idem_key,
@@ -90,7 +85,6 @@ class WorkflowQueue:
         if not wf:
             raise KeyError(f"Workflow {workflow_id} not found")
         if wf.status == "completed":
-            # Idempotent re-approval returns existing completed state without duplicating work
             return wf
         now = datetime.now(timezone.utc).isoformat()
         updated = wf.model_copy(

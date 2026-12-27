@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { ArrowUp, Bot, Sparkles, User } from "lucide-react";
+import { ArrowRight, ArrowUp, Bot, CheckCircle2, FileText, Play, Sparkles, User } from "lucide-react";
 import { ApprovalActionCard } from "@/components/ai/ApprovalActionCard";
 import { CitationChip } from "@/components/ai/CitationChip";
 import { Badge } from "@/components/ui/Badge";
@@ -12,11 +13,14 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { useWorkspaceStore } from "@/lib/store";
 import type { ChatMessage, ChatResponse, WorkflowProposal } from "@/lib/types";
 
+const GUIDED_DEMO_PROMPT =
+  "I'm a new remote hire — can I expense a $450 monitor, and please request GitHub & Slack access for me?";
+
 const PROMPT_STARTERS = [
-  "What are the 4 automated post-agreement actions in adviser onboarding?",
-  "Escalate missing KYC proof of residence for Adviser #ADV-501 and create a ticket",
-  "Show quarterly operational KPIs, active advisers, and load time benchmarks",
-  "Provision IT SSO and advisory portal access for newly cleared adviser #ADV-509",
+  "How much is our home-office equipment budget and how many PTO days do we get?",
+  "What are the 4 automated Day-1 onboarding actions after signing an offer?",
+  "Submit expense reimbursement for my $450 home-office monitor under the stipend",
+  "Show live team helpdesk metrics, active employees, and load time benchmarks",
 ];
 
 export default function CopilotPage() {
@@ -28,7 +32,7 @@ export default function CopilotPage() {
       id: "welcome",
       sender: "assistant",
       content:
-        "Welcome to OpsPilot. Ask questions across your indexed financial-advisory SOPs (SOP-01 through SOP-04), query live operational KPIs via MCP, or propose human-in-the-loop compliance and IT provisioning workflows.",
+        "Hi! I'm OpsPilot — your AI Company Handbook & IT/HR Helpdesk. Ask anything about remote work, expenses, PTO, or Day-1 onboarding, and I'll answer with exact handbook citations and draft safe approval requests when you need IT or Finance to take action.",
       timestamp: new Date().toISOString(),
     },
   ]);
@@ -106,21 +110,69 @@ export default function CopilotPage() {
 
   return (
     <div className="mx-auto max-w-4xl flex flex-col gap-5">
-      {/* Header Banner */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      {/* Header Banner + 1-Click Guided Demo */}
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-xl font-semibold tracking-tight text-[var(--text-primary)]">
-            Agentic Operations Copilot
+            AI Company Handbook &amp; IT/HR Helpdesk
           </h1>
           <p className="text-sm text-[var(--text-secondary)]">
-            Hybrid RAG + MCP tool orchestration with inline policy citations and human-in-the-loop approvals.
+            Ask questions across your company docs with verified citations—and approve AI-drafted IT or expense requests safely.
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <Badge variant="indigo">
-            <Sparkles className="h-3 w-3" /> 1-Click Demo Ready
-          </Badge>
+        <Button
+          size="sm"
+          onClick={() => sendPrompt(GUIDED_DEMO_PROMPT)}
+          disabled={chatMutation.isPending}
+        >
+          <Play className="h-3.5 w-3.5" />
+          Try 1-Click Demo
+        </Button>
+      </div>
+
+      {/* 3-Step Recruiter-Friendly "How It Works" Strip */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+        <Link
+          href="/documents"
+          className="group rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 hover:border-[var(--accent-primary)] transition-colors"
+        >
+          <div className="flex items-center justify-between text-xs font-semibold text-[var(--text-primary)]">
+            <span className="inline-flex items-center gap-1.5">
+              <FileText className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
+              1. Upload Company Docs
+            </span>
+            <ArrowRight className="h-3.5 w-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent-primary)]" />
+          </div>
+          <p className="mt-1 text-[11px] text-[var(--text-secondary)]">
+            Add handbook, PTO, or IT policies to the searchable Knowledge Base.
+          </p>
+        </Link>
+
+        <div className="rounded-lg border border-[var(--accent-border)] bg-[var(--accent-subtle)]/40 p-3">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)]">
+            <Sparkles className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
+            2. Ask AI (Cited Answers)
+          </div>
+          <p className="mt-1 text-[11px] text-[var(--text-secondary)]">
+            AI retrieves exact policy sections, shows live tool traces, and refuses to guess.
+          </p>
         </div>
+
+        <Link
+          href="/workflows"
+          className="group rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 hover:border-[var(--accent-primary)] transition-colors"
+        >
+          <div className="flex items-center justify-between text-xs font-semibold text-[var(--text-primary)]">
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 className="h-3.5 w-3.5 text-[var(--status-success)]" />
+              3. Human Approves Actions
+            </span>
+            <ArrowRight className="h-3.5 w-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent-primary)]" />
+          </div>
+          <p className="mt-1 text-[11px] text-[var(--text-secondary)]">
+            IT access &amp; expense requests wait for an Admin click before executing.
+          </p>
+        </Link>
       </div>
 
       {/* Prompt Starters */}
@@ -155,12 +207,12 @@ export default function CopilotPage() {
                     {msg.sender === "user" ? (
                       <>
                         <User className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
-                        <span>You ({role})</span>
+                        <span>You ({role === "analyst" ? "member" : role})</span>
                       </>
                     ) : (
                       <>
                         <Bot className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
-                        <span>OpsPilot Agent</span>
+                        <span>OpsPilot AI</span>
                       </>
                     )}
                   </div>
@@ -242,7 +294,7 @@ export default function CopilotPage() {
             aria-label="Ask OpsPilot"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask about SOPs, query operational metrics, or draft a workflow escalation..."
+            placeholder="Ask about PTO, home-office expenses, onboarding, or request IT access..."
             className="flex-1 bg-transparent px-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
           />
           <Button type="submit" size="sm" disabled={!input.trim() || chatMutation.isPending}>

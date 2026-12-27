@@ -19,9 +19,9 @@ def test_list_and_ingest_documents() -> None:
     created = client.post(
         "/api/documents",
         json={
-            "title": "Vendor Security Review SOP",
-            "category": "Security",
-            "content": "Section 5.1 Third-party SaaS vendors must hold SOC 2 Type II certification before production data access.",
+            "title": "Conference & Learning Budget Policy",
+            "category": "People & Benefits",
+            "content": "Section 5.1 Annual Learning Budget: Every engineer receives $1,000 per year for courses, books, or tech conferences.",
         },
     )
     assert created.status_code == 201
@@ -33,7 +33,7 @@ def test_list_and_ingest_documents() -> None:
 def test_chat_citations_and_workflow_approval_idempotency() -> None:
     res = client.post(
         "/api/chat",
-        json={"message": "Escalate missing KYC proof of residence for Adviser ADV-777", "role": "admin"},
+        json={"message": "Request GitHub and Slack access provisioning for new engineer Maya", "role": "admin"},
     )
     assert res.status_code == 200
     data = res.json()

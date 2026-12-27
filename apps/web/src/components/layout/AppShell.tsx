@@ -22,10 +22,10 @@ import { useWorkspaceStore } from "@/lib/store";
 import type { UserRole } from "@/lib/types";
 
 const NAV_ITEMS = [
-  { href: "/", label: "Copilot Workspace", icon: Bot },
-  { href: "/documents", label: "Documents & RAG", icon: FileStack },
-  { href: "/workflows", label: "Workflow Queue", icon: GitBranch },
-  { href: "/evals", label: "Evals & Telemetry", icon: Activity },
+  { href: "/", label: "AI Workspace", icon: Bot },
+  { href: "/documents", label: "Knowledge Base", icon: FileStack },
+  { href: "/workflows", label: "Action Approvals", icon: GitBranch },
+  { href: "/evals", label: "AI Quality Tests", icon: Activity },
   { href: "/design-system", label: "Design System", icon: Palette },
 ];
 
@@ -64,7 +64,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </div>
               <div className="leading-tight">
                 <div className="text-sm font-semibold tracking-tight">OpsPilot</div>
-                <div className="text-[11px] text-[var(--text-muted)]">Agentic FinOps</div>
+                <div className="text-[11px] text-[var(--text-muted)]">AI Team Helpdesk</div>
               </div>
             </div>
 
@@ -96,13 +96,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Badge variant="success">Online</Badge>
             </div>
             <div className="flex flex-wrap gap-1">
-              <Badge variant="indigo">MCP</Badge>
-              <Badge variant="neutral">pgvector</Badge>
+              <Badge variant="indigo">Gemini AI</Badge>
+              <Badge variant="neutral">MCP</Badge>
               <Badge variant="neutral">FastAPI</Badge>
-              <Badge variant="neutral">Redis</Badge>
+              <Badge variant="neutral">pgvector</Badge>
             </div>
             <p className="text-[11px] text-[var(--text-muted)] leading-snug">
-              Zero-Key Demo Mode active. Set OpenAI/Anthropic keys in <code>.env</code> for live LLM inference.
+              AI Handbook &amp; IT/HR Helpdesk with grounded citations and safe human approvals.
             </p>
           </div>
         </aside>
@@ -142,7 +142,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 className="bg-transparent text-xs font-medium text-[var(--text-primary)] focus:outline-none cursor-pointer"
               >
                 <option value="admin">Admin (Approve)</option>
-                <option value="analyst">Analyst (Propose)</option>
+                <option value="analyst">Member (Request)</option>
                 <option value="viewer">Viewer (Read-only)</option>
               </select>
             </div>

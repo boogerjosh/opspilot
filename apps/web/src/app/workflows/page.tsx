@@ -36,9 +36,9 @@ export default function WorkflowsPage() {
     <div className="mx-auto max-w-5xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight">Workflow Queue &amp; Approvals</h1>
+          <h1 className="text-xl font-semibold tracking-tight">Action Approvals Queue</h1>
           <p className="text-sm text-[var(--text-secondary)]">
-            Human-in-the-loop mutation queue with deterministic idempotency keys and RBAC approval gates.
+            AI drafts IT access, expense, and onboarding requests here—an Admin must click Approve before anything runs.
           </p>
         </div>
         <Badge variant={pendingCount > 0 ? "warning" : "success"}>

@@ -5,13 +5,13 @@ import { ToolTraceCard } from "@/components/ai/ToolTraceCard";
 import type { WorkflowProposal } from "@/lib/types";
 
 const sampleWorkflow: WorkflowProposal = {
-  id: "wf-100",
+  id: "req-100",
   idempotency_key: "idem_abc123def456",
-  title: "Create HIGH-Severity Compliance Escalation",
-  action_type: "compliance_escalation",
-  target_system: "Compliance Desk",
-  summary: "Missing KYC proof of residence (>90 days).",
-  payload: { severity: "HIGH" },
+  title: "Approve Home-Office Monitor Reimbursement ($450)",
+  action_type: "expense_approval",
+  target_system: "Finance Reimbursement",
+  summary: "Within $1,500 Year-1 home-office stipend (HB-02 §2.1).",
+  payload: { amount_usd: 450 },
   status: "pending_approval",
   attempts: 0,
   created_at: new Date().toISOString(),
@@ -71,6 +71,6 @@ describe("OpsPilot Design System & AI Components", () => {
     const approveBtn = screen.getByRole("button", { name: /Approve & Dispatch/i });
     expect(approveBtn).toBeEnabled();
     fireEvent.click(approveBtn);
-    expect(onApprove).toHaveBeenCalledWith("wf-100");
+    expect(onApprove).toHaveBeenCalledWith("req-100");
   });
 });

@@ -52,53 +52,53 @@ function tokenize(text: string): string[] {
 
 const SEED_DOCS = [
   {
-    id: "doc-sop-01",
-    code: "SOP-01",
-    title: "Adviser Onboarding & Post-Agreement Automation SOP",
-    category: "Onboarding",
-    source: "seeded-policy",
+    id: "doc-hb-01",
+    code: "HB-01",
+    title: "New-Hire Onboarding Checklist & Day-1 Setup",
+    category: "HR & Onboarding",
+    source: "company-handbook",
     content:
-      "Section 1.1 Scope: All newly contracted financial advisers must complete a structured 8-function onboarding journey spanning Recruitment, Compliance, Licensing, IT Provisioning, Finance, Operations, Marketing, and Training.\n\nSection 1.2 Automated Post-Agreement Actions: Once an adviser signs the representative agreement, OpsPilot triggers 4 automated post-agreement actions upon manager approval: (1) Create IAM & SSO account ticket in IT Provisioning, (2) Dispatch KYC & MAS/regulatory verification packet to Compliance, (3) Register commission profile in Finance ERP, and (4) Schedule mandatory onboarding orientation in Operations.\n\nSection 1.3 SLA Targets: Recruitment handoff to Compliance must occur within 4 business hours of agreement signing. Full IT account provisioning SLA is 24 hours. Any onboarding case stalled longer than 48 hours must trigger an automated escalation workflow.",
+      "Section 1.1 Onboarding Journey: Every new hire completes a guided onboarding checklist across HR, IT, Security, Finance, Payroll, Engineering, Operations, and Team Orientation.\n\nSection 1.2 Automated Day-1 Setup Actions: Once a candidate signs their offer letter, OpsPilot drafts 4 automated onboarding actions for manager approval: (1) Provision corporate email, Slack, and GitHub access in IT, (2) Send equipment & home-office setup form, (3) Register payroll and benefits profile in Finance, and (4) Schedule Week-1 orientation.\n\nSection 1.3 Onboarding SLAs: HR handoff to IT must happen within 4 business hours of offer signing. Laptop and core account provisioning SLA is 24 hours. Any stalled onboarding request older than 48 hours triggers an automatic escalation.",
   },
   {
-    id: "doc-sop-02",
-    code: "SOP-02",
-    title: "KYC, AML & Compliance Escalation Policy",
-    category: "Compliance",
-    source: "seeded-policy",
+    id: "doc-hb-02",
+    code: "HB-02",
+    title: "Remote Work, PTO & Home-Office Expense Policy",
+    category: "People & Benefits",
+    source: "company-handbook",
     content:
-      "Section 2.1 KYC Verification: Every client and newly onboarded adviser requires verified government ID, proof of residence dated within 90 days, and sanctions/PEP screening prior to account activation.\n\nSection 2.2 Missing Documentation Protocol: If mandatory KYC documents are incomplete or expired, onboarding must be placed on compliance hold and a compliance escalation ticket must be created with severity HIGH and a 24-hour resolution SLA.\n\nSection 2.3 Human-in-the-Loop Mandate: AI agents may draft compliance escalations and summarize missing items, but all external notifications and status holds require explicit human Admin or Compliance Officer approval before execution.",
+      "Section 2.1 Home-Office Stipend: Every remote employee receives a $1,500 home-office equipment budget during their first year for a monitor, ergonomic chair, desk, or headset. Receipts must be submitted within 30 days of purchase.\n\nSection 2.2 Expense Approval Thresholds: Equipment expenses up to $500 are eligible for fast-track approval; purchases above $500 require explicit Manager or Finance Admin sign-off before reimbursement.\n\nSection 2.3 PTO & Human-in-the-Loop Rule: Employees get 20 paid vacation days per year (request 2 weeks ahead for trips over 5 days). AI assistants may draft expense or PTO requests, but all payouts and approvals require explicit human Admin confirmation.",
   },
   {
-    id: "doc-sop-03",
-    code: "SOP-03",
-    title: "IT Provisioning, RBAC & Access Control Standards",
+    id: "doc-hb-03",
+    code: "HB-03",
+    title: "IT Access, Security & Role Permissions (RBAC)",
     category: "IT & Security",
-    source: "seeded-policy",
+    source: "company-handbook",
     content:
-      "Section 3.1 Role-Based Access Control (RBAC): OpsPilot enforces three roles: Admin (full read, write, workflow approval, and eval execution), Analyst (document upload, RAG queries, and workflow proposal), and Viewer (read-only access to approved insights and metrics).\n\nSection 3.2 Provisioning SLA: Standard laptop, corporate email, and CRM/advisory portal access must be provisioned within 1 business day (24 hours) after Compliance clearance. Privileged admin elevation requires MFA and quarterly access review.\n\nSection 3.3 Idempotency & Audit Trail: Every automated IT provisioning job must carry a deterministic idempotency key to prevent duplicate accounts during network retries, and every execution span must be logged for 365 days.",
+      "Section 3.1 Role-Based Access Control (RBAC): OpsPilot enforces three roles: Admin (full access, workflow approvals, and AI quality tests), Member (upload handbook docs, ask AI, and request actions), and Viewer (read-only access to docs and metrics).\n\nSection 3.2 Software & GitHub Access SLA: Standard tools (Slack, GitHub, Figma, Linear, SSO) are provisioned within 24 hours after manager approval. Production cloud or database access requires MFA and Security review.\n\nSection 3.3 Safe Retries & Audit Log: Every automated IT or expense action carries a unique idempotency key so retries never create duplicate accounts or double payouts, and every AI tool trace is logged for 365 days.",
   },
   {
-    id: "doc-sop-04",
-    code: "SOP-04",
-    title: "Advisory Operations KPIs & Performance Benchmarks",
+    id: "doc-hb-04",
+    code: "HB-04",
+    title: "Team Helpdesk KPIs & AI Quality Standards",
     category: "Operations",
-    source: "seeded-policy",
+    source: "company-handbook",
     content:
-      "Section 4.1 Platform Benchmarks: Internal advisory platforms must maintain visible content load times under 1.5 seconds (current baseline: 1.31s across 30+ modules) and Lighthouse Performance scores of 90+ on public web properties.\n\nSection 4.2 AI Assistant Quality Gates: Before deploying prompt or retrieval updates, the automated evaluation suite must pass at least 90% of golden test cases with p95 response latency below 2,500ms and zero fabricated policy citations.\n\nSection 4.3 Quarterly Metrics Snapshot: Active advisers using AI assistant: 312; Onboarding handoffs automated per quarter: 486; Average manual handoff time saved: 68%; Open compliance escalations: 3 (all within 24h SLA).",
+      "Section 4.1 Speed & UX Benchmarks: Internal web apps must keep visible content load times under 1.5 seconds (current baseline: 1.31s across 34 modules) and Lighthouse Performance scores of 90+.\n\nSection 4.2 AI Quality Gates: Before shipping prompt or search updates, the automated evaluation suite must pass at least 90% of golden test cases with p95 response latency under 2,500ms and zero invented policy citations.\n\nSection 4.3 Live Helpdesk Snapshot: Active employees using OpsPilot: 312; HR & IT requests automated this quarter: 486; Average ticket resolution time saved: 68%; Open IT/expense approvals: 3 (all within 24h SLA).",
   },
 ];
 
 const OPS_METRICS = {
-  active_advisers: 312,
+  active_employees: 312,
   modules_monitored: 34,
   visible_load_time_sec: 1.31,
   lighthouse_performance: 96,
-  onboarding_functions_connected: 8,
-  automated_post_agreement_actions: 4,
-  open_compliance_escalations: 3,
+  teams_connected: 8,
+  automated_day1_actions: 4,
+  open_approvals: 3,
   pending_onboarding_cases: 11,
-  avg_handoff_time_saved_pct: 68,
+  avg_ticket_time_saved_pct: 68,
 };
 
 interface LocalState {
@@ -109,7 +109,7 @@ interface LocalState {
   wfCounter: number;
 }
 
-const globalRef = globalThis as unknown as { __opspilotState?: LocalState };
+const globalRef = globalThis as unknown as { __opspilotHandbookState?: LocalState };
 
 function indexDocumentIntoState(
   state: LocalState,
@@ -123,7 +123,7 @@ function indexDocumentIntoState(
 
   paragraphs.forEach((para, idx) => {
     const match = para.match(/^(Section\s+[\d.]+[^:]*):/);
-    const section = match ? match[1] : `Chunk ${idx + 1}`;
+    const section = match ? match[1] : `Section ${idx + 1}`;
     const fullText = `${doc.code} ${doc.title} ${doc.category} ${para}`;
     state.chunks.push({
       chunk_id: `${doc.code}-c${idx + 1}`,
@@ -152,7 +152,7 @@ function indexDocumentIntoState(
 }
 
 function getState(): LocalState {
-  if (globalRef.__opspilotState) return globalRef.__opspilotState;
+  if (globalRef.__opspilotHandbookState) return globalRef.__opspilotHandbookState;
 
   const state: LocalState = {
     documents: [],
@@ -170,14 +170,14 @@ function getState(): LocalState {
   const now = new Date().toISOString();
   state.workflows = [
     {
-      id: "wf-002",
+      id: "req-002",
       idempotency_key: "idem_4b9a81f0c321",
-      title: "Escalate Delayed KYC Packet — Adviser #ADV-418",
-      action_type: "compliance_escalation",
-      target_system: "Compliance Desk (Jira + Slack #compliance-alerts)",
+      title: "Approve Home-Office Monitor Reimbursement ($450) — Sarah Chen",
+      action_type: "expense_approval",
+      target_system: "Finance Reimbursement (Ramp + Slack #people-ops)",
       summary:
-        "Proof of residence expired (>90 days) per SOP-02 §2.1. Proposes HIGH severity escalation with 24h SLA.",
-      payload: { adviser_id: "ADV-418", severity: "HIGH", sla_hours: 24, policy: "SOP-02" },
+        "Within $1,500 Year-1 home-office stipend (HB-02 §2.1). Receipt verified; awaiting Admin approval.",
+      payload: { employee: "Sarah Chen", amount_usd: 450, category: "monitor", policy: "HB-02" },
       status: "pending_approval",
       attempts: 0,
       created_at: now,
@@ -185,14 +185,14 @@ function getState(): LocalState {
       approved_by: null,
     },
     {
-      id: "wf-001",
+      id: "req-001",
       idempotency_key: "idem_9f22c8a71b04",
-      title: "Provision IT SSO & Advisory Portal — Adviser #ADV-412",
+      title: "Provision Slack, Email & GitHub Access — Alex Rivera",
       action_type: "it_provisioning",
-      target_system: "IT Provisioning API (Okta + Advisory Portal)",
+      target_system: "IT Helpdesk (Okta + GitHub Org)",
       summary:
-        "Agreement signed & Compliance cleared. Dispatched SSO + portal access within 24h SLA (SOP-03 §3.2).",
-      payload: { adviser_id: "ADV-412", role: "adviser", sla_hours: 24, policy: "SOP-03" },
+        "New hire offer signed & manager cleared. Dispatched standard Day-1 tools within 24h SLA (HB-03 §3.2).",
+      payload: { employee: "Alex Rivera", tools: "Slack,GitHub,SSO", sla_hours: 24, policy: "HB-03" },
       status: "completed",
       attempts: 1,
       created_at: now,
@@ -202,7 +202,7 @@ function getState(): LocalState {
   ];
   state.wfCounter = 2;
 
-  globalRef.__opspilotState = state;
+  globalRef.__opspilotHandbookState = state;
   return state;
 }
 
@@ -222,7 +222,7 @@ export function localIngestDocument(input: {
     id: `doc-custom-${state.docCounter}`,
     code,
     title: input.title,
-    category: input.category || "Operations",
+    category: input.category || "Handbook",
     content: input.content,
     source: "manual-upload",
   });
@@ -294,12 +294,13 @@ export function localRejectWorkflow(
 }
 
 const METRIC_KW = [
-  "kpi", "metric", "metrics", "how many", "adviser", "advisers",
-  "load time", "lighthouse", "saved", "snapshot", "open compliance",
+  "kpi", "metric", "metrics", "how many", "employees", "active employees",
+  "load time", "lighthouse", "saved", "snapshot", "open approvals",
 ];
 const WORKFLOW_KW = [
-  "escalate", "create ticket", "create a compliance ticket", "trigger",
-  "dispatch", "provision it", "provision sso", "schedule",
+  "escalate", "create ticket", "trigger", "dispatch", "request github",
+  "request slack", "provision ", "reimburse", "submit expense", "expense a ",
+  "approve ", "schedule onboarding", "kick off onboarding",
 ];
 const INFO_PREFIXES = ["what ", "why ", "how ", "explain ", "can ai", "describe ", "list "];
 
@@ -312,11 +313,11 @@ export function localChat(message: string, role: UserRole = "admin"): ChatRespon
       span_id: `sp-${crypto.randomBytes(4).toString("hex")}`,
       tool_name: "mcp.search_documents",
       status: "success",
-      duration_ms: 24,
+      duration_ms: 22,
       input: { query: message, top_k: 3 },
       output_summary: hits.length
-        ? `Retrieved ${hits.length} grounded chunks`
-        : "No policy chunks above threshold",
+        ? `Found ${hits.length} matching handbook section(s)`
+        : "No matching handbook policy found",
       output_payload: {
         hits: hits.map((h) => ({ chunk_id: h.chunk_id, score: h.score, section: h.section })),
       },
@@ -330,8 +331,8 @@ export function localChat(message: string, role: UserRole = "admin"): ChatRespon
       tool_name: "mcp.query_ops_metrics",
       status: "success",
       duration_ms: 14,
-      input: { scope: "quarterly_advisory_ops" },
-      output_summary: `Loaded ${Object.keys(OPS_METRICS).length} live operational KPIs`,
+      input: { scope: "team_helpdesk" },
+      output_summary: `Loaded ${Object.keys(OPS_METRICS).length} live helpdesk metrics`,
       output_payload: OPS_METRICS,
     });
   }
@@ -342,18 +343,23 @@ export function localChat(message: string, role: UserRole = "admin"): ChatRespon
 
   if (wantsWorkflow && (role === "admin" || role === "analyst")) {
     const state = getState();
-    const isProvision = lower.includes("provision") || lower.includes("access");
-    const isOnboard = lower.includes("onboard") || lower.includes("agreement");
-    const actionType = isProvision
+    const isIT = lower.includes("github") || lower.includes("slack") || lower.includes("provision");
+    const isOnboard = lower.includes("onboard") || lower.includes("offer");
+    const isExpense = lower.includes("expense") || lower.includes("reimburse") || lower.includes("monitor");
+    const actionType = isIT
       ? "it_provisioning"
       : isOnboard
         ? "onboarding_handoff"
-        : "compliance_escalation";
-    const targetSystem = isProvision
-      ? "IT Provisioning API (Okta + Advisory Portal)"
+        : isExpense
+          ? "expense_approval"
+          : "security_escalation";
+    const targetSystem = isIT
+      ? "IT Helpdesk (Okta + GitHub Org)"
       : isOnboard
-        ? "IT + Compliance + Finance ERP + Operations"
-        : "Compliance Desk (Jira + Slack #compliance-alerts)";
+        ? "HR + IT + Finance + Team Orientation"
+        : isExpense
+          ? "Finance Reimbursement (Ramp)"
+          : "Security Desk (Jira + Slack #security-ops)";
     const idemKey = `idem_${crypto
       .createHash("sha256")
       .update(`${actionType}:${message.slice(0, 60)}`)
@@ -367,20 +373,24 @@ export function localChat(message: string, role: UserRole = "admin"): ChatRespon
       state.wfCounter += 1;
       const now = new Date().toISOString();
       proposedWorkflow = {
-        id: `wf-${String(state.wfCounter).padStart(3, "0")}`,
+        id: `req-${String(state.wfCounter).padStart(3, "0")}`,
         idempotency_key: idemKey,
-        title: isProvision
-          ? "Provision IT SSO & Portal Access"
+        title: isIT
+          ? "Provision Slack & GitHub Access"
           : isOnboard
-            ? "Trigger 4 Post-Agreement Onboarding Actions"
-            : "Create HIGH-Severity Compliance Escalation",
+            ? "Kick Off 4 Automated Day-1 Onboarding Actions"
+            : isExpense
+              ? "Submit Home-Office Equipment Reimbursement"
+              : "Create Security & IT Escalation Ticket",
         action_type: actionType,
         target_system: targetSystem,
-        summary: isProvision
-          ? "Proposed per SOP-03 §3.2 (24h SLA, deterministic idempotency key)."
+        summary: isIT
+          ? "Standard Day-1 software access within 24h SLA (HB-03 §3.2). Waiting for Admin approval."
           : isOnboard
-            ? "Proposed per SOP-01 §1.2 to automate handoffs across 8 business functions."
-            : "Proposed per SOP-02 §2.2 with 24-hour resolution SLA. Requires Admin approval.",
+            ? "Drafted per HB-01 §1.2 to automate Day-1 setup across teams."
+            : isExpense
+              ? "Eligible under the $1,500 Year-1 home-office stipend (HB-02 §2.1). Waiting for Admin approval."
+              : "Drafted with 24-hour resolution SLA. Requires explicit Admin approval.",
         payload: { trigger: message.slice(0, 80), sla_hours: 24 },
         status: "pending_approval",
         attempts: 0,
@@ -397,9 +407,9 @@ export function localChat(message: string, role: UserRole = "admin"): ChatRespon
       status: "success",
       duration_ms: 19,
       input: { action_type: proposedWorkflow.action_type, role },
-      output_summary: `Queued ${proposedWorkflow.id} (${proposedWorkflow.idempotency_key}) awaiting approval`,
+      output_summary: `Drafted ${proposedWorkflow.id} (${proposedWorkflow.idempotency_key}) awaiting approval`,
       output_payload: {
-        workflow_id: proposedWorkflow.id,
+        request_id: proposedWorkflow.id,
         idempotency_key: proposedWorkflow.idempotency_key,
         status: proposedWorkflow.status,
       },
@@ -409,7 +419,7 @@ export function localChat(message: string, role: UserRole = "admin"): ChatRespon
   let reply = "";
   if (hits.length === 0 && !usedMetrics) {
     reply =
-      "I could not find grounded information in the indexed OpsPilot SOPs or operational metrics to answer that request. To avoid fabricating policy details, please upload the relevant SOP document in Documents or ask about adviser onboarding (SOP-01), KYC/AML compliance (SOP-02), IT/RBAC SLAs (SOP-03), or operational KPIs (SOP-04).";
+      "I could not find grounded information in the Knowledge Base to answer that question. To avoid inventing company rules, please upload the relevant policy in Knowledge Base or ask about onboarding (HB-01), remote work & expenses (HB-02), IT access & RBAC (HB-03), or live helpdesk metrics (HB-04).";
   } else {
     const parts: string[] = [];
     if (hits.length > 0) {
@@ -419,27 +429,27 @@ export function localChat(message: string, role: UserRole = "admin"): ChatRespon
       if (hits.length > 1) {
         const sec = hits[1];
         const secCode = sec.chunk_id.split("-c")[0];
-        parts.push(`Additionally, [${secCode} · ${sec.section}] specifies: ${sec.text}`);
+        parts.push(`Also noted in [${secCode} · ${sec.section}]: ${sec.text}`);
       }
     }
     if (usedMetrics) {
       parts.push(
-        `Live Ops Snapshot: ${OPS_METRICS.active_advisers} active advisers using AI assistant, ${OPS_METRICS.visible_load_time_sec}s visible load time across ${OPS_METRICS.modules_monitored} modules, ${OPS_METRICS.lighthouse_performance}+ Lighthouse Performance score, ${OPS_METRICS.avg_handoff_time_saved_pct}% handoff time saved, and ${OPS_METRICS.open_compliance_escalations} open compliance escalations.`
+        `Live Helpdesk Snapshot: ${OPS_METRICS.active_employees} active employees using OpsPilot, ${OPS_METRICS.visible_load_time_sec}s load time across ${OPS_METRICS.modules_monitored} modules, ${OPS_METRICS.lighthouse_performance}+ Lighthouse Performance score, ${OPS_METRICS.avg_ticket_time_saved_pct}% ticket time saved, and ${OPS_METRICS.open_approvals} open approvals.`
       );
     }
     if (proposedWorkflow) {
       parts.push(
-        `Human-in-the-Loop Action Proposed: Drafted workflow ${proposedWorkflow.id} (${proposedWorkflow.title}, key ${proposedWorkflow.idempotency_key}). Per SOP-02 §2.3, review and click Approve & Dispatch before any external action runs.`
+        `Approval Needed: Drafted request ${proposedWorkflow.id} (${proposedWorkflow.title}, key ${proposedWorkflow.idempotency_key}). Review and click Approve & Dispatch below to run it.`
       );
     } else if (wantsWorkflow && role === "viewer") {
       parts.push(
-        "RBAC Notice (SOP-03 §3.1): Your active role is Viewer (read-only). Switch to Analyst or Admin in the top command bar to propose or approve workflow actions."
+        "Read-Only Mode (HB-03 §3.1): Your active role is Viewer. Switch to Member or Admin in the top bar to request or approve actions."
       );
     }
     reply = parts.join("\n\n");
   }
 
-  const latencyMs = Math.max(58, Date.now() - start + 52);
+  const latencyMs = Math.max(52, Date.now() - start + 48);
   const estimatedTokens = Math.max(95, Math.round((message.split(/\s+/).length + reply.split(/\s+/).length) * 1.4));
 
   return {
@@ -462,78 +472,78 @@ const EVAL_CASES: Array<{
 }> = [
   {
     case_id: "eval-01",
-    query: "How many business functions does the adviser onboarding journey span and what are the 4 automated post-agreement actions?",
-    expected_doc_code: "SOP-01",
+    query: "What are the 4 automated Day-1 onboarding actions once a candidate signs their offer letter?",
+    expected_doc_code: "HB-01",
     expected_tool: "mcp.search_documents",
     expect_workflow: false,
   },
   {
     case_id: "eval-02",
-    query: "What is the SLA for recruitment handoff to compliance after agreement signing?",
-    expected_doc_code: "SOP-01",
+    query: "What is the SLA for HR handoff to IT and laptop provisioning after offer signing?",
+    expected_doc_code: "HB-01",
     expected_tool: "mcp.search_documents",
     expect_workflow: false,
   },
   {
     case_id: "eval-03",
-    query: "What proof of residence and KYC documents are required prior to account activation?",
-    expected_doc_code: "SOP-02",
+    query: "How much is the Year-1 home-office equipment stipend and when must receipts be submitted?",
+    expected_doc_code: "HB-02",
     expected_tool: "mcp.search_documents",
     expect_workflow: false,
   },
   {
     case_id: "eval-04",
-    query: "Escalate missing KYC proof of residence for Adviser ADV-501 and create a compliance ticket",
-    expected_doc_code: "SOP-02",
+    query: "Submit expense reimbursement for my $450 home-office monitor under the stipend",
+    expected_doc_code: "HB-02",
     expected_tool: "mcp.propose_workflow_action",
     expect_workflow: true,
   },
   {
     case_id: "eval-05",
-    query: "Can AI agents send external compliance notifications without human approval?",
-    expected_doc_code: "SOP-02",
+    query: "Can AI assistants approve expense payouts without human Admin confirmation?",
+    expected_doc_code: "HB-02",
     expected_tool: "mcp.search_documents",
     expect_workflow: false,
   },
   {
     case_id: "eval-06",
     query: "Explain the three RBAC roles in OpsPilot and what Viewer permissions allow.",
-    expected_doc_code: "SOP-03",
+    expected_doc_code: "HB-03",
     expected_tool: "mcp.search_documents",
     expect_workflow: false,
   },
   {
     case_id: "eval-07",
-    query: "Provision IT SSO and advisory portal access for newly cleared adviser ADV-509",
-    expected_doc_code: "SOP-03",
+    query: "Request GitHub and Slack access provisioning for newly joined engineer Maya",
+    expected_doc_code: "HB-03",
     expected_tool: "mcp.propose_workflow_action",
     expect_workflow: true,
   },
   {
     case_id: "eval-08",
-    query: "Why must automated IT provisioning jobs include a deterministic idempotency key?",
-    expected_doc_code: "SOP-03",
+    query: "Why does every automated IT or expense action include an idempotency key?",
+    expected_doc_code: "HB-03",
     expected_tool: "mcp.search_documents",
     expect_workflow: false,
   },
   {
     case_id: "eval-09",
-    query: "Show me the quarterly operational KPIs including active advisers and visible load time",
-    expected_doc_code: "SOP-04",
+    query: "Show me the live helpdesk metrics including active employees and visible load time",
+    expected_doc_code: "HB-04",
     expected_tool: "mcp.query_ops_metrics",
     expect_workflow: false,
   },
   {
     case_id: "eval-10",
-    query: "What eval pass rate and p95 latency quality gates are required before deploying AI updates?",
-    expected_doc_code: "SOP-04",
+    query: "What eval pass rate and p95 latency quality gates are required before shipping updates?",
+    expected_doc_code: "HB-04",
     expected_tool: "mcp.search_documents",
     expect_workflow: false,
   },
   {
     case_id: "eval-11",
-    query: "Trigger onboarding post-agreement actions for new adviser ADV-610",
-    expected_doc_code: "SOP-01",
+    query: "Trigger Day-1 onboarding setup actions for new hire Jordan",
+    expected_doc_code: "HB-01",
     expected_tool: "mcp.propose_workflow_action",
     expect_workflow: true,
   },

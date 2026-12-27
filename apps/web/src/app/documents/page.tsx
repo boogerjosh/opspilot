@@ -52,19 +52,19 @@ export default function DocumentsPage() {
     <div className="mx-auto max-w-5xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight">Documents &amp; Vector Index</h1>
+          <h1 className="text-xl font-semibold tracking-tight">Company Knowledge Base</h1>
           <p className="text-sm text-[var(--text-secondary)]">
-            Chunk, embed, and index operational SOPs for grounded hybrid RAG retrieval.
+            Upload company handbooks, PTO/expense policies, or IT guides so the AI gives grounded, cited answers.
           </p>
         </div>
-        <Badge variant="indigo">{documents?.length ?? 0} Indexed SOPs</Badge>
+        <Badge variant="indigo">{documents?.length ?? 0} Indexed Docs</Badge>
       </div>
 
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <UploadCloud className="h-4 w-4 text-[var(--accent-primary)]" />
-            Ingest New SOP or Policy Document
+            Upload New Policy or Handbook Doc
           </CardTitle>
           <CardDescription>
             Splits paragraphs into citable sections and indexes embeddings immediately.
@@ -86,7 +86,7 @@ export default function DocumentsPage() {
                 </label>
                 <Input
                   id="doc-title"
-                  placeholder="e.g., Vendor Security & Data Retention SOP"
+                  placeholder="e.g., Conference & Learning Budget Policy"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   required
@@ -111,7 +111,7 @@ export default function DocumentsPage() {
               <Textarea
                 id="doc-content"
                 rows={4}
-                placeholder="Section 5.1 Vendor Requirements: All external SaaS tools must provide SOC 2 Type II..."
+                placeholder="Section 5.1 Learning Budget: Every employee receives $1,000 per year for courses or conferences..."
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
                 required

@@ -45,9 +45,9 @@ server.tool(
 
 server.tool(
   "propose_workflow_action",
-  "Draft an idempotent human-in-the-loop workflow action awaiting Admin approval.",
+  "Draft an idempotent human-in-the-loop action request (expense approval, IT access, onboarding, or security escalation) awaiting Admin approval.",
   {
-    actionType: z.enum(["compliance_escalation", "it_provisioning", "onboarding_handoff"]),
+    actionType: z.enum(["expense_approval", "it_provisioning", "onboarding_handoff", "security_escalation"]),
     targetSystem: z.string().min(2),
     summary: z.string().min(5),
   },

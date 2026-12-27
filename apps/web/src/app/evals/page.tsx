@@ -34,9 +34,9 @@ export default function EvalsPage() {
     <div className="mx-auto max-w-5xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight">LLM Evals &amp; Observability</h1>
+          <h1 className="text-xl font-semibold tracking-tight">AI Quality Tests &amp; Telemetry</h1>
           <p className="text-sm text-[var(--text-secondary)]">
-            12-case golden regression suite measuring citation precision, MCP tool routing, and p95 latency.
+            Automated 12-case test suite proving the AI cites real handbook sections, picks the right tools, and refuses to hallucinate.
           </p>
         </div>
         <Button onClick={() => runMutation.mutate()} disabled={runMutation.isPending}>

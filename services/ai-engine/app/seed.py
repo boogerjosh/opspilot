@@ -1,89 +1,86 @@
 SEED_DOCUMENTS = [
     {
-        "id": "doc-sop-01",
-        "code": "SOP-01",
-        "title": "Adviser Onboarding & Post-Agreement Automation SOP",
-        "category": "Onboarding",
-        "source": "seeded-policy",
+        "id": "doc-hb-01",
+        "code": "HB-01",
+        "title": "New-Hire Onboarding Checklist & Day-1 Setup",
+        "category": "HR & Onboarding",
+        "source": "company-handbook",
         "content": (
-            "Section 1.1 Scope: All newly contracted financial advisers must complete a structured "
-            "8-function onboarding journey spanning Recruitment, Compliance, Licensing, IT Provisioning, "
-            "Finance, Operations, Marketing, and Training.\n\n"
-            "Section 1.2 Automated Post-Agreement Actions: Once an adviser signs the representative "
-            "agreement, OpsPilot triggers 4 automated post-agreement actions upon manager approval: "
-            "(1) Create IAM & SSO account ticket in IT Provisioning, (2) Dispatch KYC & MAS/regulatory "
-            "verification packet to Compliance, (3) Register commission profile in Finance ERP, and "
-            "(4) Schedule mandatory onboarding orientation in Operations.\n\n"
-            "Section 1.3 SLA Targets: Recruitment handoff to Compliance must occur within 4 business "
-            "hours of agreement signing. Full IT account provisioning SLA is 24 hours. Any onboarding "
-            "case stalled longer than 48 hours must trigger an automated escalation workflow."
+            "Section 1.1 Onboarding Journey: Every new hire completes a guided onboarding checklist "
+            "across HR, IT, Security, Finance, Payroll, Engineering, Operations, and Team Orientation.\n\n"
+            "Section 1.2 Automated Day-1 Setup Actions: Once a candidate signs their offer letter, "
+            "OpsPilot drafts 4 automated onboarding actions for manager approval: (1) Provision corporate "
+            "email, Slack, and GitHub access in IT, (2) Send equipment & home-office setup form, "
+            "(3) Register payroll and benefits profile in Finance, and (4) Schedule Week-1 orientation.\n\n"
+            "Section 1.3 Onboarding SLAs: HR handoff to IT must happen within 4 business hours of offer "
+            "signing. Laptop and core account provisioning SLA is 24 hours. Any stalled onboarding "
+            "request older than 48 hours triggers an automatic escalation."
         ),
     },
     {
-        "id": "doc-sop-02",
-        "code": "SOP-02",
-        "title": "KYC, AML & Compliance Escalation Policy",
-        "category": "Compliance",
-        "source": "seeded-policy",
+        "id": "doc-hb-02",
+        "code": "HB-02",
+        "title": "Remote Work, PTO & Home-Office Expense Policy",
+        "category": "People & Benefits",
+        "source": "company-handbook",
         "content": (
-            "Section 2.1 KYC Verification: Every client and newly onboarded adviser requires verified "
-            "government ID, proof of residence dated within 90 days, and sanctions/PEP screening prior "
-            "to account activation.\n\n"
-            "Section 2.2 Missing Documentation Protocol: If mandatory KYC documents are incomplete or "
-            "expired, onboarding must be placed on compliance hold and a compliance escalation ticket "
-            "must be created with severity HIGH and a 24-hour resolution SLA.\n\n"
-            "Section 2.3 Human-in-the-Loop Mandate: AI agents may draft compliance escalations and "
-            "summarize missing items, but all external notifications and status holds require explicit "
-            "human Admin or Compliance Officer approval before execution."
+            "Section 2.1 Home-Office Stipend: Every remote employee receives a $1,500 home-office "
+            "equipment budget during their first year for a monitor, ergonomic chair, desk, or headset. "
+            "Receipts must be submitted within 30 days of purchase.\n\n"
+            "Section 2.2 Expense Approval Thresholds: Equipment expenses up to $500 are eligible for "
+            "fast-track approval; purchases above $500 require explicit Manager or Finance Admin sign-off "
+            "before reimbursement.\n\n"
+            "Section 2.3 PTO & Human-in-the-Loop Rule: Employees get 20 paid vacation days per year "
+            "(request 2 weeks ahead for trips over 5 days). AI assistants may draft expense or PTO "
+            "requests, but all payouts and approvals require explicit human Admin confirmation."
         ),
     },
     {
-        "id": "doc-sop-03",
-        "code": "SOP-03",
-        "title": "IT Provisioning, RBAC & Access Control Standards",
+        "id": "doc-hb-03",
+        "code": "HB-03",
+        "title": "IT Access, Security & Role Permissions (RBAC)",
         "category": "IT & Security",
-        "source": "seeded-policy",
+        "source": "company-handbook",
         "content": (
             "Section 3.1 Role-Based Access Control (RBAC): OpsPilot enforces three roles: "
-            "Admin (full read, write, workflow approval, and eval execution), Analyst (document upload, "
-            "RAG queries, and workflow proposal), and Viewer (read-only access to approved insights "
-            "and metrics).\n\n"
-            "Section 3.2 Provisioning SLA: Standard laptop, corporate email, and CRM/advisory portal "
-            "access must be provisioned within 1 business day (24 hours) after Compliance clearance. "
-            "Privileged admin elevation requires MFA and quarterly access review.\n\n"
-            "Section 3.3 Idempotency & Audit Trail: Every automated IT provisioning job must carry a "
-            "deterministic idempotency key to prevent duplicate accounts during network retries, and "
-            "every execution span must be logged for 365 days."
+            "Admin (full access, workflow approvals, and AI quality tests), Member (upload handbook "
+            "docs, ask AI, and request actions), and Viewer (read-only access to docs and metrics).\n\n"
+            "Section 3.2 Software & GitHub Access SLA: Standard tools (Slack, GitHub, Figma, Linear, "
+            "SSO) are provisioned within 24 hours after manager approval. Production cloud or database "
+            "access requires MFA and Security review.\n\n"
+            "Section 3.3 Safe Retries & Audit Log: Every automated IT or expense action carries a "
+            "unique idempotency key so retries never create duplicate accounts or double payouts, and "
+            "every AI tool trace is logged for 365 days."
         ),
     },
     {
-        "id": "doc-sop-04",
-        "code": "SOP-04",
-        "title": "Advisory Operations KPIs & Performance Benchmarks",
+        "id": "doc-hb-04",
+        "code": "HB-04",
+        "title": "Team Helpdesk KPIs & AI Quality Standards",
         "category": "Operations",
-        "source": "seeded-policy",
+        "source": "company-handbook",
         "content": (
-            "Section 4.1 Platform Benchmarks: Internal advisory platforms must maintain visible "
-            "content load times under 1.5 seconds (current baseline: 1.31s across 30+ modules) and "
-            "Lighthouse Performance scores of 90+ on public web properties.\n\n"
-            "Section 4.2 AI Assistant Quality Gates: Before deploying prompt or retrieval updates, "
-            "the automated evaluation suite must pass at least 90% of golden test cases with p95 "
-            "response latency below 2,500ms and zero fabricated policy citations.\n\n"
-            "Section 4.3 Quarterly Metrics Snapshot: Active advisers using AI assistant: 312; "
-            "Onboarding handoffs automated per quarter: 486; Average manual handoff time saved: "
-            "68%; Open compliance escalations: 3 (all within 24h SLA)."
+            "Section 4.1 Speed & UX Benchmarks: Internal web apps must keep visible content load "
+            "times under 1.5 seconds (current baseline: 1.31s across 34 modules) and Lighthouse "
+            "Performance scores of 90+.\n\n"
+            "Section 4.2 AI Quality Gates: Before shipping prompt or search updates, the automated "
+            "evaluation suite must pass at least 90% of golden test cases with p95 response latency "
+            "under 2,500ms and zero invented policy citations.\n\n"
+            "Section 4.3 Live Helpdesk Snapshot: Active employees using OpsPilot: 312; "
+            "HR & IT requests automated this quarter: 486; Average ticket resolution time saved: 68%; "
+            "Open IT/expense approvals: 3 (all within 24h SLA)."
         ),
     },
 ]
 
 OPS_METRICS = {
-    "active_advisers": 312,
+    "active_employees": 312,
     "modules_monitored": 34,
     "visible_load_time_sec": 1.31,
     "lighthouse_performance": 96,
-    "onboarding_functions_connected": 8,
-    "automated_post_agreement_actions": 4,
-    "open_compliance_escalations": 3,
+    "teams_connected": 8,
+    "automated_day1_actions": 4,
+    "open_approvals": 3,
     "pending_onboarding_cases": 11,
-    "avg_handoff_time_saved_pct": 68,
+    "avg_ticket_time_saved_pct": 68,
 }

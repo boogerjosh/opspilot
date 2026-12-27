@@ -8,28 +8,28 @@ import {
 } from "../src/tools.js";
 
 describe("@opspilot/mcp-server tools", () => {
-  it("retrieves grounded SOP chunks for onboarding queries", () => {
-    const hits = searchDocuments("adviser onboarding automated post-agreement actions");
+  it("retrieves grounded handbook chunks for onboarding queries", () => {
+    const hits = searchDocuments("new hire onboarding automated Day-1 setup actions");
     assert.ok(hits.length >= 1);
-    assert.equal(hits[0].code, "SOP-01");
+    assert.equal(hits[0].code, "HB-01");
   });
 
-  it("returns live ops metrics snapshot", () => {
+  it("returns live helpdesk metrics snapshot", () => {
     const metrics = queryOpsMetrics();
-    assert.equal(metrics.activeAdvisers, 312);
+    assert.equal(metrics.activeEmployees, 312);
     assert.equal(metrics.visibleLoadTimeSec, 1.31);
   });
 
-  it("enforces deterministic idempotency keys on workflow proposals", () => {
+  it("enforces deterministic idempotency keys on action proposals", () => {
     const first = proposeWorkflowAction({
-      actionType: "compliance_escalation",
-      targetSystem: "Compliance Desk",
-      summary: "Missing KYC proof of residence for ADV-900",
+      actionType: "expense_approval",
+      targetSystem: "Finance Reimbursement",
+      summary: "Home-office monitor reimbursement ($450) for Sarah",
     });
     const duplicate = proposeWorkflowAction({
-      actionType: "compliance_escalation",
-      targetSystem: "Compliance Desk",
-      summary: "Missing KYC proof of residence for ADV-900",
+      actionType: "expense_approval",
+      targetSystem: "Finance Reimbursement",
+      summary: "Home-office monitor reimbursement ($450) for Sarah",
     });
     assert.equal(first.id, duplicate.id);
     assert.equal(first.idempotencyKey, duplicate.idempotencyKey);
