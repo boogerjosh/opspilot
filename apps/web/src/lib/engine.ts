@@ -10,17 +10,21 @@ import type {
   WorkflowProposal,
 } from "./types";
 
-const AI_ENGINE_URL = process.env.AI_ENGINE_URL;
-
 export async function proxyToFastAPI<T>(
   path: string,
   init?: RequestInit
 ): Promise<T | null> {
-  if (!AI_ENGINE_URL) return null;
+  // Read bound service URL at request runtime (Vercel injects AI_ENGINE_URL via service binding)
+  const baseUrl = process.env.AI_ENGINE_URL;
+  if (!baseUrl) return null;
   try {
+    const normalizedBase = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
+    const relativePath = path.replace(/^\/+/, "");
+    const targetUrl = new URL(relativePath, normalizedBase);
+
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 25000);
-    const res = await fetch(`${AI_ENGINE_URL}${path}`, {
+    const res = await fetch(targetUrl, {
       ...init,
       signal: controller.signal,
       headers: {

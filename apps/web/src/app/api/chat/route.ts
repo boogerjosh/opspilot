@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { localChat, proxyToFastAPI } from "@/lib/engine";
 import type { ChatResponse, UserRole } from "@/lib/types";
 
+export const dynamic = "force-dynamic";
+
 export async function POST(req: Request) {
   const body = (await req.json()) as { message?: string; role?: UserRole };
   const message = (body.message || "").trim();

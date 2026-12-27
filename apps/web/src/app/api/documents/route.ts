@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { localIngestDocument, localListDocuments, proxyToFastAPI } from "@/lib/engine";
 import type { DocumentRecord } from "@/lib/types";
 
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   const proxied = await proxyToFastAPI<DocumentRecord[]>("/api/documents");
   return NextResponse.json(proxied ?? localListDocuments());
